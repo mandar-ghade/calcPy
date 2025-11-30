@@ -1,15 +1,28 @@
+from dataclasses import dataclass
+from enum import Enum, auto
+
+
+class TokenType(Enum):
+    ID = auto(),
+    NUMBER = auto()
+    OPERATOR = auto(),
+    LPAREN = auto()
+    RPAREN = auto()
+
+    def __repr__(self):
+        return f"TokenType.{self.name}"
+
+    def __str__(self):
+        return self.name
+
+
+@dataclass
 class Token:
-    def __init__(self, x: str) -> None:
-        self.x = x
+    type: TokenType
+    value: str
 
-    def __repr__(self) -> str:
-        return f'{self.__class__.__name__}("{self.x}")'
+    def __repr__(self):
+        return f"Token({self.type!r}, {self.value!r})"
 
-    def __str__(self) -> str:
-        return self.x
-
-    def __hash__(self) -> int:
-        return hash(self.x)
-
-    def __eq__(self, other: object) -> bool:
-        return hash(self) == hash(other)
+    def __str__(self):
+        return f"{self.type}({self.value!r})"
